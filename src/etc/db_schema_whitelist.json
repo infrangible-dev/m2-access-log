@@ -1,0 +1,25 @@
+{
+    "infrangible_accesslog_entry": {
+        "column": {
+            "entry_id": true,
+            "created_at": true,
+            "user_id": true,
+            "user_name": true,
+            "ip_address": true,
+            "object_type": true,
+            "object_id": true,
+            "object_number": true,
+            "action": true,
+            "page": true,
+            "details": true
+        },
+        "index": {
+            "INFRANGIBLE_ACCESSLOG_ENTRY_OBJECT_TYPE_OBJECT_ID": true,
+            "INFRANGIBLE_ACCESSLOG_ENTRY_USER_NAME": true,
+            "INFRANGIBLE_ACCESSLOG_ENTRY_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

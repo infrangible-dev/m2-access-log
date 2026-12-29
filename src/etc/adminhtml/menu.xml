@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Infrangible_AccessLog::access_log" title="Access Log" translate="title" module="Infrangible_AccessLog" sortOrder="60" parent="Magento_User::system_acl" action="infrangible_accesslog/entry/index" resource="Infrangible_AccessLog::access_log"/>
+    </menu>
+</config>

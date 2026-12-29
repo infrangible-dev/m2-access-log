@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_accesslog_entry" resource="default" engine="innodb" comment="Access Log of the Admin">
+        <column xsi:type="bigint" name="entry_id" unsigned="true" nullable="false" identity="true" comment="Entry ID"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="true" comment="ID of the Admin User"/>
+        <column xsi:type="varchar" name="user_name" length="40" nullable="false" default="" comment="Name of the Admin User"/>
+        <column xsi:type="varchar" name="ip_address" length="45" nullable="true" comment="IP Address"/>
+        <column xsi:type="varchar" name="object_type" length="16" nullable="false" comment="Type of the Record"/>
+        <column xsi:type="int" name="object_id" unsigned="true" nullable="true" comment="ID of the Record"/>
+        <column xsi:type="varchar" name="object_number" length="100" nullable="true" comment="Number of the Record"/>
+        <column xsi:type="varchar" name="action" length="24" nullable="false" comment="Action"/>
+        <column xsi:type="varchar" name="page" length="100" nullable="false" default="" comment="Page"/>
+        <column xsi:type="text" name="details" nullable="true" comment="Details"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entry_id"/>
+        </constraint>
+        <index referenceId="INFRANGIBLE_ACCESSLOG_ENTRY_OBJECT_TYPE_OBJECT_ID" indexType="btree">
+            <column name="object_type"/>
+            <column name="object_id"/>
+        </index>
+        <index referenceId="INFRANGIBLE_ACCESSLOG_ENTRY_USER_NAME" indexType="btree">
+            <column name="user_name"/>
+        </index>
+        <index referenceId="INFRANGIBLE_ACCESSLOG_ENTRY_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

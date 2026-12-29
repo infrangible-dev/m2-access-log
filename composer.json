@@ -1,0 +1,55 @@
+{
+    "name": "infrangible/m2-access-log",
+    "description": "Records which admin user viewed, changed, deleted or exported which customer or order, and every login to the admin.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Admin tools",
+        "admin access log",
+        "admin activity log",
+        "audit trail",
+        "GDPR"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/access-log",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@seak.dev",
+            "homepage": "https://www.seak.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-backend-widget": "~4.0.9",
+        "infrangible/m2-core": "~5.0.13",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6",
+        "magento/module-backend": "~102.0.6",
+        "magento/module-config": "~101.2.6",
+        "magento/module-customer": "~103.0.6",
+        "magento/module-login-as-customer-api": "~100.4.5",
+        "magento/module-sales": "~103.0.6",
+        "magento/module-store": "~101.1.6",
+        "magento/module-ui": "~101.2.6",
+        "magento/module-user": "~101.2.6",
+        "psr/log": "~2.0.0||~3.0.0"
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\AccessLog\\": "src"
+        }
+    }
+}

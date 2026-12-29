@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_accesslog" sortOrder="79" translate="label" showInDefault="1">
+            <tab>infrangible</tab>
+            <class>separator-top</class>
+            <label>Access Log</label>
+            <resource>Infrangible_AccessLog::config_infrangible_accesslog</resource>
+            <group id="general" sortOrder="10" translate="label" showInDefault="1">
+                <label>General</label>
+                <field id="access" type="select" sortOrder="10" translate="label" showInDefault="1">
+                    <label>Record Access to Customers and Orders</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="lists" type="select" sortOrder="20" translate="label comment" showInDefault="1">
+                    <label>Record Lists</label>
+                    <comment>Adds an entry for every customer and sales document in a list, at most once per hour, user and record.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <depends>
+                        <field id="access">1</field>
+                    </depends>
+                </field>
+                <field id="logins" type="select" sortOrder="30" translate="label" showInDefault="1">
+                    <label>Record Logins</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="retention" type="text" sortOrder="40" translate="label comment" showInDefault="1">
+                    <label>Delete Entries After Days</label>
+                    <comment>0 keeps the entries forever.</comment>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

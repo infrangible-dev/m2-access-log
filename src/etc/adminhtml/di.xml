@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\View\Element\UiComponent\Context">
+        <plugin name="infrangible_accesslog" type="Infrangible\AccessLog\Plugin\ListData"/>
+    </type>
+    <type name="Magento\Ui\Model\Export\MetadataProvider">
+        <plugin name="infrangible_accesslog" type="Infrangible\AccessLog\Plugin\ExportRow"/>
+    </type>
+    <type name="Magento\Backend\Model\Search\Customer">
+        <plugin name="infrangible_accesslog" type="Infrangible\AccessLog\Plugin\SearchResults"/>
+    </type>
+    <type name="Magento\Backend\Model\Search\Order">
+        <plugin name="infrangible_accesslog" type="Infrangible\AccessLog\Plugin\SearchResults"/>
+    </type>
+    <type name="Magento\LoginAsCustomerApi\Api\SaveAuthenticationDataInterface">
+        <plugin name="infrangible_accesslog" type="Infrangible\AccessLog\Plugin\LoginAsCustomer"/>
+    </type>
+</config>
