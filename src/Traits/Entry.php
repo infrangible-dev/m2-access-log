@@ -126,6 +126,16 @@ trait Entry
     }
 
     /**
+     * Entries can be exported.
+     *
+     * @return bool
+     */
+    protected function allowExport(): bool
+    {
+        return true;
+    }
+
+    /**
      * Returns the message for an entry that does not exist.
      *
      * @return string

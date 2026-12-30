@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: the action "Export" was missing in the list, although the entries can be exported.
+
 ## 1.0.0
 
 - Records which admin user viewed, listed, created, changed, deleted, printed or exported which customer, order, invoice,
